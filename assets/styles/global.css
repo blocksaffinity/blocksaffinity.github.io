@@ -38,27 +38,40 @@ button {
     color: rgb(236, 236, 236);
     font-family: Montserrat, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     z-index: 0;
+}
 
-    /* so mobile navbar is not covering page content: */
-    padding-bottom: 90px;
+@media (max-width: 599px) {
+    body
+    {
+        /* so mobile navbar is not covering page content: */
+        padding-bottom: 120px;
+    }
 }
 
 section {
-    background-color: rgb(50, 50, 55);
+    /* background-color: rgb(50, 50, 55); */
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgb(60, 60, 65),
+            rgb(45, 45, 50)
+        );
     padding: 10px;
-    border: 2px solid #ddddee;
+    border: 2px solid rgb(85, 85, 85);
     border-radius: 10px;
     box-shadow: 0px 0px 20px 0px rgb(0, 0, 0);
-    position: relative;
-    display: grid;
+
+    /* Layout */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
 }
 
 @media (min-width: 600px) {
     section {
         margin-top: 30px;
-        transform: translateX(-10px);
-        transition: border 200ms;
-        max-width: 700px;
+        transition: border 200ms ease-in-out;
+        max-width: 800px;
 
         transform: translateX(-50%);
         left: 50%;
@@ -66,12 +79,19 @@ section {
     }
 
     section:hover {
-        border-color: rgb(255, 165, 65)
+        border-color: rgb(124, 80, 29);
+        box-shadow: 0px 0px 20px 0px rgb(46, 29, 10);
     }
 
     .home-section {
         margin-top: 16%;
         margin-bottom: 16%;
+        box-shadow: 0px 0px 20px 0px rgb(255, 165, 65);
+        border: 2px solid rgb(255, 165, 65);
+    }
+
+    .home-section:hover
+    {
         box-shadow: 0px 0px 20px 0px rgb(255, 165, 65);
         border: 2px solid rgb(255, 165, 65);
     }
@@ -87,7 +107,6 @@ section {
 @media (max-width: 599px) {
     section {
         margin-top: 30px;
-        border-radius: 10px;
     }
 
     .home-section {
@@ -98,6 +117,18 @@ section {
     }
 }
 
+.glow-section
+{
+    margin-top: 50px;
+    margin-bottom: 30px;
+    box-shadow: 0px 0px 20px 0px rgb(255, 165, 65);
+    border: 2px solid rgb(255, 165, 65);
+}
+.glow-section:hover
+{
+    box-shadow: 0px 0px 20px 0px rgb(255, 165, 65);
+    border: 2px solid rgb(255, 165, 65);
+}
 
 
 h1,
@@ -130,19 +161,64 @@ section .section-header {
             rgb(75, 75, 75),
             rgba(0, 0, 0, 0)
         );
-    border-radius: 5px;
+    border-radius: 10px;
+    height: 36px;
+    grid-row: 0/3;
+    /* background: red; */
+
+    /* Layout */
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+section .section-header h2 {
+    /* Layout */
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 section .section-content {
+    margin-top: 0;
+    margin-bottom: 0;
+    /* background: blue; */
     padding-top: 10px;
     padding-bottom: 5px;
-    grid-row: 2/3;
+    height: auto;
+
+    /* Layout */
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 section .section-footer {
+    margin-top: 0;
+    margin-bottom: 0;
+    /* background: green; */
     border-radius: 5px;
-    grid-column: 1/2;
-    grid-row: 3/3;
+    height: fit-content;
+    margin: 0 0;
+
+    /* Layout */
+    margin: auto 0 0 0;
+
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    flex-shrink: 0;
+}
+
+section .section-footer a
+{
+    top: 100%;
+    transform: translateY(-100%);
+    margin-bottom: 0;
+    bottom: 10px;
+
+    /* Layout */
+    position: static;
+    transform: none;
+    margin-top: 0;
 }
 
 
@@ -155,8 +231,15 @@ section .section-type
     left: 0;
 }
 
-
-
+@media (min-width: 1200px)
+{
+    .grid2
+    {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0px 10px;
+    }
+}
 
 p {
     margin-left: 10px;
@@ -167,23 +250,47 @@ a {
     color: lightskyblue;
 }
 
+
+
+.title-gradient-color
+{
+    color: transparent;
+    font-weight: 900;
+    background-image: linear-gradient(
+            45deg,
+            #c56e1d 20%,
+            #ffbb28 40%,
+            #ffcd29 50%,
+            #e46c34 70%
+        );
+    
+    background-clip: text;
+    background-size: 500% auto;
+
+    animation: blocksaffinityTitleAnim 5s cubic-bezier(1, 0.5, 0.5, 1) infinite alternate;
+}
+
+@keyframes blocksaffinityTitleAnim
+{
+    0%
+    {
+        background-position: 0% 50%;
+    }
+    
+    100%
+    {
+        background-position: 100% 50%;
+    }
+}
+
+/* AI, sorry */
 .home-header { padding: 18px 12px 22px; }
 .home-header h1 { font-size: clamp(30px, 5vw, 48px); letter-spacing: -1px; }
-.home-kicker, .portfolio-kicker { margin: 0 auto 18px; color: #aaa; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-.home-intro { margin: 14px auto; max-width: 620px; line-height: 1.7; }
-.home-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.home-link { border: 2px solid #eee; border-radius: 5px; color: #eee; padding: 10px 14px; text-decoration: none; font-size: 13px; font-weight: 700; }
-.home-link:hover { border-color: rgb(255, 165, 65); }
-.home-link-primary { background: rgb(205, 115, 15); border-color: rgb(255, 165, 65); }
 
 /* Keep the introductory card compact and let the content breathe around it. */
 .home-section { padding: 6px 10px; }
 .home-header { padding: 8px 8px 12px; }
 .home-header h1 { margin-top: 6px; margin-bottom: 6px; }
-.home-intro { margin-top: 8px; margin-bottom: 8px; }
-.home-links { margin-top: 14px; }
-.home-link:hover { border-color: #eee; }
-.home-link-primary:hover { border-color: rgb(255, 165, 65); }
 
 @media (min-width: 600px) {
     .home-section { margin-top: 10%; margin-bottom: 10%; }
@@ -193,13 +300,57 @@ a {
     .home-section { transform: translateX(-50%) scale(1.08); }
 }
 
+/* More home improvements (by me this time) */
+.home-header p
+{
+    text-align: center;
+    text-align: center; 
+    margin-left: 0; 
+    max-width: unset;
+}
 
+.home-header-links
+{
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
 
+.home-header-links a
+{
+    background-color: rgb(55, 55, 55);
+    padding: 10px;
+    padding-bottom: 8px;
+    border-radius: 10px;
+    color: rgb(255, 165, 65);
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 200ms ease-in-out;
+}
+.home-header-links a:hover
+{
+    background-color: rgb(60, 60, 60);
+}
+
+.home-header-links a::after
+{
+    background-color: rgb(255, 165, 65);
+    height: 2px;
+    border-radius: 1px;
+    width: 0;
+    display: block;
+    content: "";
+    transition: width 200ms ease-in-out;
+}
+.home-header-links a:hover::after
+{
+    width: 100%;
+}
 
 button {    
     padding: 10px;
     border-radius: 5px;
-    border: 2px solid rgb(236, 236, 236);
+    border: 2px solid rgb(85, 85, 85);
     margin-left: 5px;
     bottom: 5px;
     transition-duration: 200ms;
@@ -207,24 +358,31 @@ button {
 
 .primary
 {
-    background-color: rgb(205, 115, 15);
-    border: 2px solid rgb(255, 165, 65);
+    background-color: rgb(138, 82, 17);
+    border: 2px solid rgb(182, 112, 32);
 }
 
 @media(min-width: 600px) {
     button:hover {
         border: 2px solid rgb(255, 165, 65);
-    }
-
-    .primary:hover
-    {
-        border: 2px solid rgb(255, 215, 115);
+        transform: scale(1.1);
     }
 }
 
 
+.main-header
+{
+    text-align: center;
+    margin: 15vh auto;
+    font-size: clamp(16px, 3vw, 24px);
+}
 
-.wide-ad-header
+.main-subheading
+{
+    font-size: large;   
+}
+
+/* .wide-ad-header
 {
     height: 300px;
     margin-left: 0;
@@ -236,7 +394,7 @@ button {
             135deg,
             rgb(185, 103, 9) 50%,
             rgba(226, 136, 62, 0)),
-        url("/assets/img/services/mcjdev/code1.png");
+        url("/assets/img/services/mcjdev/code1.webp");
     
 }
 
@@ -273,11 +431,33 @@ button {
     {
         font-size: small;
     }
+} */
+
+
+.inline-buttons
+{
+    left: 50%;
+    transform: translateX(-50%);
+    width: fit-content;
+    padding: 20px;
+}
+.inline-buttons div
+{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.inline-buttons div a
+{
+    margin: 0;
+    display: inline-block;
+}
+.inline-buttons div a button
+{
+    margin: 0;
 }
 
-.ad {
-    overflow: hidden;
-}
+
 
 .ad h2 {
     margin-left: 10px;
@@ -294,7 +474,7 @@ button {
     max-height: 300px;
     width: 40%;
     object-fit: cover;
-    margin: 0;
+    margin-left: 10px;
     border-radius: 10px;
 }
 
@@ -331,6 +511,7 @@ button {
     padding: 0;
     padding-top: 10px;
     overflow: hidden;
+    transition: box-shadow 200ms ease-in-out;
 }
 
 .profilecard img {
@@ -365,88 +546,227 @@ button {
 }
 
 
+.timeline {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    position: relative;
+}
+
+.timeline ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+/* Central timeline line */
+.timeline ol::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(255, 165, 65) 5%,
+        rgb(255, 165, 65) 95%,
+        transparent
+    );
+    box-shadow: 0 0 10px rgb(255, 165, 65, 0.4);
+}
+
+/* Timeline entries */
+.timeline ol li {
+    width: 50%;
+    box-sizing: border-box;
+    padding: 15px 35px;
+    position: relative;
+}
+
+/* Alternating sides */
+.timeline ol li:nth-child(odd) {
+    margin-right: auto;
+}
+
+.timeline ol li:nth-child(even) {
+    margin-left: 50%;
+}
+
+/* Timeline nodes */
+.timeline ol li::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    top: 24px;
+    background: rgb(255, 165, 65);
+    border: 3px solid rgb(30, 30, 35);
+    border-radius: 50%;
+    box-sizing: content-box;
+    box-shadow: 0 0 12px rgb(255, 165, 65, 0.7);
+    transition: transform 200ms ease-in-out;
+}
+
+.timeline ol li:nth-child(odd)::before {
+    right: -10px;
+}
+
+.timeline ol li:nth-child(even)::before {
+    left: -10px;
+}
+
+.timeline ol li:hover::before {
+    transform: scale(1.3);
+}
+
+/* Date labels */
+.timeline-date {
+    display: block;
+    color: rgb(255, 165, 65);
+    font-size: small;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Interactive cards */
+.timeline details {
+    background: linear-gradient(
+        to bottom,
+        rgb(60, 60, 65),
+        rgb(45, 45, 50)
+    );
+    border: 2px solid rgb(85, 85, 85);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgb(0, 0, 0, 0.3);
+    transition:
+        border-color 200ms ease-in-out,
+        box-shadow 200ms ease-in-out;
+}
+
+.timeline details:hover {
+    border-color: rgb(124, 80, 29);
+    box-shadow: 0 0 15px rgb(46, 29, 10);
+}
+
+/* Clickable card header */
+.timeline summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    user-select: none;
+}
+
+.timeline summary::-webkit-details-marker {
+    display: none;
+}
+
+.timeline summary h3 {
+    margin: 0;
+    color: rgb(255, 165, 65);
+    font-size: 1rem;
+}
+
+/* Expand icon */
+.timeline-expand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgb(255, 165, 65, 0.12);
+    color: rgb(255, 165, 65);
+    font-size: 20px;
+    transition: transform 200ms ease-in-out;
+}
+
+.timeline details[open] .timeline-expand {
+    transform: rotate(45deg);
+}
+
+/* Expanded content */
+.timeline-content {
+    padding: 0 15px 15px;
+    animation: timelineReveal 200ms ease-in-out;
+}
+
+.timeline-content p {
+    margin: 0;
+    max-width: unset;
+    line-height: 1.6;
+}
+
+@keyframes timelineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 599px) {
+    .timeline {
+        margin: 30px 0;
+    }
+
+    .timeline ol::before {
+        left: 15px;
+    }
+
+    .timeline ol li {
+        width: 100%;
+        margin: 0;
+        padding: 15px 0 15px 40px;
+    }
+
+    .timeline ol li:nth-child(even) {
+        margin-left: 0;
+    }
+
+    .timeline ol li::before,
+    .timeline ol li:nth-child(odd)::before,
+    .timeline ol li:nth-child(even)::before {
+        left: 8px;
+        right: auto;
+    }
+
+    .timeline summary {
+        padding: 12px;
+    }
+
+    .timeline summary h3 {
+        font-size: 0.95rem;
+    }
+}
+
+
 
 
 @media (min-width: 600px) {
     .mobile-only {
         display: none;
     }
-}
-
-
-
-
-.portfolio-header {
-    height: 100px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.portfolio-title {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    width: min(90%, 600px);
-}
-
-.portfolio-title h1 {
-    margin: 0;
-    white-space: nowrap;
-}
-
-.portfolio-line {
-    flex: 1;
-    height: 3px;
-}
-
-.portfolio-line:first-child {
-    background: linear-gradient(
-        to left,
-        white,
-        transparent
-    );
-}
-
-.portfolio-line:last-child {
-    background: linear-gradient(
-        to right,
-        white,
-        transparent
-    );
-}
-
-
-.portfolio-title h1
-{
-    color: transparent;
-    font-weight: 900;
-    background-image: linear-gradient(
-            45deg,
-            #c56e1d 20%,
-            #ffbb28 40%,
-            #ffcd29 50%,
-            #e46c34 70%
-        );
     
-    background-clip: text;
-    background-size: 500% auto;
-
-    animation: blocksaffinityTitleAnim 5s cubic-bezier(1, 0.5, 0.5, 1) infinite alternate;
 }
-
-@keyframes blocksaffinityTitleAnim
+@media (max-width: 599px)
 {
-    0%
+    .desktop-only
     {
-        background-position: 0% 50%;
-    }
-    
-    100%
-    {
-        background-position: 100% 50%;
+        display: none;
     }
 }
-
